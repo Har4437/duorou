@@ -26,6 +26,10 @@ public final class ApiResponse {
   }
 
   public static ApiResponse error(String errorMsg) {
-    return new ApiResponse(0, errorMsg, new HashMap<>());
+    return error(400, errorMsg);
+  }
+
+  public static ApiResponse error(int code, String errorMsg) {
+    return new ApiResponse(code, errorMsg, new HashMap<>());
   }
 }
