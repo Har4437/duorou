@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS recipes (
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
   KEY idx_recipes_owner_status_updated (openid, status, updated_at)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 ALTER TABLE recipes
   MODIFY openid VARCHAR(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL;
@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS daily_menus (
   PRIMARY KEY (id),
   UNIQUE KEY uk_daily_menu_owner_date_meal (openid, menu_date, meal_type),
   KEY idx_daily_menus_owner_date (openid, menu_date)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 ALTER TABLE daily_menus
   MODIFY openid VARCHAR(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL;
