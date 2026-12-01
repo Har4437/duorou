@@ -5,6 +5,7 @@ import com.tencent.wxcloudrun.config.MiniProgramIdentityFilter;
 import com.tencent.wxcloudrun.dto.SaveMenuRequest;
 import com.tencent.wxcloudrun.service.DailyMenuService;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -44,5 +45,14 @@ public class DailyMenuController {
       @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
       @PathVariable String mealType, @RequestBody SaveMenuRequest request) {
     return ApiResponse.ok(dailyMenuService.save(openid, date, mealType, request));
+  }
+
+  @DeleteMapping("/{date}/{mealType}")
+  public ApiResponse delete(@RequestAttribute(MiniProgramIdentityFilter.OPENID_ATTRIBUTE) String openid,
+      @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
+      @PathVariable String mealType,
+      @RequestParam(required = false) Integer expectedRevision) {
+    dailyMenuService.delete(openid, date, mealType, expectedRevision);
+    return ApiResponse.ok(null);
   }
 }

@@ -106,6 +106,24 @@ public class DailyMenuService {
     return menu;
   }
 
+  @Transactional
+  public void delete(String openid, LocalDate date, String mealType, Integer expectedRevision) {
+    validateMeal(mealType);
+    if (expectedRevision == null || expectedRevision < 1) {
+      throw new BusinessException(400, "缺少菜单版本信息，请重新加载");
+    }
+    DailyMenu existing = menusMapper.findByMeal(openid, date, mealType);
+    if (existing == null) {
+      return;
+    }
+    if (!expectedRevision.equals(existing.getRevision())) {
+      throw new BusinessException(409, "菜单已在其他设备更新，请重新加载");
+    }
+    if (menusMapper.delete(openid, date, mealType, expectedRevision) != 1) {
+      throw new BusinessException(409, "菜单已在其他设备更新，请重新加载");
+    }
+  }
+
   private void validateMeal(String mealType) {
     if (!MEALS.contains(mealType)) throw new BusinessException(400, "餐次须为 lunch 或 dinner");
   }

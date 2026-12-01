@@ -30,4 +30,9 @@
         WHERE openid = #{menu.openid} AND menu_date = #{menu.menuDate} AND meal_type = #{menu.mealType}
             AND revision = #{expectedRevision}
     </update>
+    <delete id="delete">
+        DELETE FROM daily_menus
+        WHERE openid = #{openid} AND menu_date = #{menuDate} AND meal_type = #{mealType}
+            AND revision = #{expectedRevision}
+    </delete>
 </mapper>

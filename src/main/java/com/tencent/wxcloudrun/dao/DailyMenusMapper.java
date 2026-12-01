@@ -18,4 +18,7 @@ public interface DailyMenusMapper {
   int insert(DailyMenu menu);
 
   int update(@Param("menu") DailyMenu menu, @Param("expectedRevision") Integer expectedRevision);
+
+  int delete(@Param("openid") String openid, @Param("menuDate") LocalDate menuDate,
+      @Param("mealType") String mealType, @Param("expectedRevision") Integer expectedRevision);
 }
